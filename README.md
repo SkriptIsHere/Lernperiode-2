@@ -74,7 +74,7 @@ In der Heutigen Sitzung habe ich die Funktion im Programm gemacht, dass man eige
 Ich habe heute etwas neues gemacht also jetzt bei meinem Projekt so ein Kampf System zwischen zwei Monster, was gerade sehr simple gehalten ist, indem sie auf Lowerlevel schaut und dann sagt wer gewinnen würde.
 
 HA:
-- [ ] Dungeon mode, zuerst ein Menu bei den man seinen Maincharakter wählen kann
+- [x] Dungeon mode, zuerst ein Menu bei den man seinen Maincharakter wählen kann
 - [ ] Neue variablen speziell für dungeon mode (Gold, exp) und sie auch in ein Shop nutzen
 
 
