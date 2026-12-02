@@ -34,6 +34,7 @@ class Monster_Inspector
         Console.WriteLine("Press Space to import your own Monster");
         Console.WriteLine("Press L to view your creations");
         Console.WriteLine("Press F to Fight with your Monsters");
+        Console.WriteLine("Press T to enter The Dungeon");
 
         Console.ResetColor();
 
@@ -71,6 +72,11 @@ class Monster_Inspector
         {
             Console.Clear();
             MonsterBattle();
+        }
+        else if (Input.Key == ConsoleKey.T)
+        {
+            Console.Clear();
+            DungeonSelect();
         }
 
         Console.ReadKey();
@@ -445,7 +451,7 @@ class Monster_Inspector
 
 
 
-    // MonsterBattle
+
     // MonsterBattle
     static void MonsterBattle()
     {
@@ -526,7 +532,7 @@ class Monster_Inspector
         int power1 = GetPowerLevel(paths[firstMonster]);
         int power2 = GetPowerLevel(paths[secondMonster]);
 
-        Console.WriteLine("========== FIGHT RESULT ==========");
+        Console.WriteLine("---------- FIGHT RESULT ----------");
         Console.WriteLine();
 
         Console.WriteLine(Path.GetFileName(paths[firstMonster]));
@@ -613,6 +619,55 @@ class Monster_Inspector
 
         return health / 2 + strength * 2
             + dexterity + intelligence + wisdom / 2;
+    }
+    
+
+
+    static void DungeonSelect()
+    {
+        Console.Clear();
+
+        string[] paths = GetMonsterList();
+
+        Console.WriteLine("Choose your Character");
+        Console.WriteLine();
+
+        int selectedMonster = -1;
+
+        for (int i = 0; i < paths.Length; i++)
+        {
+            Console.WriteLine($"[{i + 1}] {Path.GetFileName(paths[i])}");
+
+        }
+
+
+        while (selectedMonster < 1 || selectedMonster > paths.Length)
+        {
+
+            int.TryParse(Console.ReadLine(), out selectedMonster);
+
+        }
+
+        string selectedPath = paths[selectedMonster -1];
+
+            int stats = GetPowerLevel(selectedPath);
+
+            DungeonMenu(selectedPath, stats);
+        
+
+    }
+
+    static void DungeonMenu(string monsterPath, int stats)
+    {
+        Console.Clear();
+
+        Console.WriteLine("---DUNGEON---");
+        Console.WriteLine();
+
+        Console.WriteLine("Selected Character: " + Path.GetFileNameWithoutExtension(monsterPath));
+        Console.WriteLine("Power Level: " + stats);
+
+
     }
 }
 
