@@ -75,7 +75,7 @@ Ich habe heute etwas neues gemacht also jetzt bei meinem Projekt so ein Kampf Sy
 
 HA:
 - [x] Dungeon mode, zuerst ein Menu bei den man seinen Maincharakter wählen kann
-- [ ] Neue variablen speziell für dungeon mode (Gold, exp) und sie auch in ein Shop nutzen
+- [ ] Neue variablen speziell für dungeon mode (Gold, exp) um sie dann im einem Shop zu nutzen
 
 
 ## 04.12
