@@ -75,7 +75,7 @@ Ich habe heute etwas neues gemacht also jetzt bei meinem Projekt so ein Kampf Sy
 
 HA:
 - [x] Dungeon mode, zuerst ein Menu bei den man seinen Maincharakter wählen kann
-- [ ] Neue variablen speziell für dungeon mode (Gold, exp) um sie dann im einem Shop zu nutzen
+- [x] Neue variablen speziell für dungeon mode (Gold, exp) um sie dann im einem Shop zu nutzen
 
 
 ## 04.12
@@ -83,4 +83,8 @@ HA:
 - [ ] Fight gegen Feinde machen, das man wirklich HP verliert und man selber schaden machen kann
 - [ ] Den richtigen run programmieren, dass man ein run starten kann und dann Feinde auftauchen (in weitere räume gehen wird später gemacht).
 
+
+## 10.12
+- [ ] Die möglichkeit in neue räume zu gehen und die Feinde werden immer stärker
+- [ ] Die Feinde können Loot fallenlassen, die dazu da sind um ein Stat zu verbessern oder passive abilites zu haben (auch die einführung von Items die man im Shop kaufen kann)
 
