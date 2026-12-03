@@ -661,11 +661,60 @@ class Monster_Inspector
     {
         Console.Clear();
 
+        int gold = 0;
+        int exp = 0;
+        int gems = 0;
+        int lvl = 0;
+
+
+
+        Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("---DUNGEON---");
         Console.WriteLine();
+        Console.WriteLine();
+        Console.ResetColor();
 
         Console.WriteLine("Selected Character: " + Path.GetFileNameWithoutExtension(monsterPath));
         Console.WriteLine("Power Level: " + stats);
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.SetCursorPosition(0, 8);
+        Console.WriteLine("SHOP[1]");
+        Console.SetCursorPosition(0, 25);
+        Console.WriteLine("START THE DUNGEON[2]");
+        Console.ResetColor();
+
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.SetCursorPosition(80, 8);
+        Console.WriteLine("Gold: " + gold);
+        Console.SetCursorPosition(90, 8);
+        Console.WriteLine("Gems: " + gems);
+        Console.ResetColor();
+
+        ConsoleKeyInfo Input = Console.ReadKey();
+
+        if (Input.Key == ConsoleKey.D1)
+        {
+            DungeonShop(gold, gems);
+        }
+
+
+
+    }
+
+    static void DungeonShop(int gold, int gems)
+    {
+        Console.Clear();
+        Console.ForegroundColor= ConsoleColor.Green;
+        Console.WriteLine("--SHOP--");
+        Console.ResetColor();
+
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.SetCursorPosition(80, 0);
+        Console.WriteLine("Gold: " + gold);
+        Console.SetCursorPosition(90, 0);
+        Console.WriteLine("Gems: " + gems);
+
 
 
     }
