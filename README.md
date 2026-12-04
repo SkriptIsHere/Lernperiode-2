@@ -84,8 +84,8 @@ HA:
 
 
 ## 10.12
+- [ ] Den richtigen run programmieren, dass man ein run starten kann und dann Feinde auftauchen (in weitere räume gehen wird später gemacht).
 - [ ] Die möglichkeit in neue räume zu gehen und die Feinde werden immer stärker
 - [ ] Die Feinde können Loot fallenlassen, die dazu da sind um ein Stat zu verbessern oder passive abilites zu haben (auch die einführung von Items die man im Shop kaufen kann)
-- [ ] Den richtigen run programmieren, dass man ein run starten kann und dann Feinde auftauchen (in weitere räume gehen wird später gemacht).
 
 
