@@ -80,10 +80,12 @@ HA:
 
 ## 04.12
 - [x] Feinde erstellen die selber feste stats haben aber nicht so wie die Monster sind die, die Spieler erstellt haben sondern schon in Programm
-- [ ] Den richtigen run programmieren, dass man ein run starten kann und dann Feinde auftauchen (in weitere räume gehen wird später gemacht).
+- [x] Anfang des Runs das man auf Start drücken kann und dann neue Funktion wo dann der Run startet
+- [ ] Loadingscreen machen vor Run startet damit es besser aussieht
 
 
 ## 10.12
+- [ ] Das man ein run startet und dann Feinde auftauchen
 - [ ] Fight gegen Feinde machen, das man wirklich HP verliert und man selber schaden machen kann
 - [ ] Die möglichkeit in neue räume zu gehen und die Feinde werden immer stärker
 - [ ] Die Feinde können Loot fallenlassen, die dazu da sind um ein Stat zu verbessern oder passive abilites zu haben (auch die einführung von Items die man im Shop kaufen kann)
