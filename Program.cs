@@ -721,6 +721,7 @@ class Monster_Inspector
 
     static void DungeonStart()
     {
+        Console.Clear();
         Console.WriteLine("Run Started");
         Console.WriteLine("...");
         Console.WriteLine("...");
