@@ -68,7 +68,7 @@ class Monster_Inspector
             }
 
         }
-        else if (Input.Key == ConsoleKey.F)
+        else if (Input.Key == ConsoleKey.H)
         {
             Console.Clear();
             MonsterBattle();
@@ -77,6 +77,16 @@ class Monster_Inspector
         {
             Console.Clear();
             DungeonSelect();
+        }
+        else if (Input.Key == ConsoleKey.M)
+        {
+            Console.Clear();
+            DungeonSkeleton();
+        }
+        else if (Input.Key == ConsoleKey.N)
+        {
+            Console.Clear();
+            DungeonZombie();
         }
 
         Console.ReadKey();
@@ -315,6 +325,8 @@ class Monster_Inspector
 
     // MonsterList
     static string monsterListPath = "..\\..\\..\\MonsterList.txt";
+    static string skeletonPath = "..\\..\\..\\Skeleton-Stats.txt";
+    static string zombiePath = "..\\..\\..\\Zombie-Stats.txt";
 
     static void AddToMonsterList(string filePath)
     {
@@ -697,13 +709,28 @@ class Monster_Inspector
         {
             DungeonShop(gold, gems);
         }
+        else if(Input.Key == ConsoleKey.D2)
+        {
+            DungeonStart();
+        }
 
 
 
     }
 
+
+    static void DungeonStart()
+    {
+        Console.WriteLine("Run Started");
+        Console.WriteLine("...");
+        Console.WriteLine("...");
+        
+    }
+
     static void DungeonShop(int gold, int gems)
     {
+
+        
         Console.Clear();
         Console.ForegroundColor= ConsoleColor.Green;
         Console.WriteLine("--SHOP--");
@@ -715,9 +742,153 @@ class Monster_Inspector
         Console.SetCursorPosition(90, 0);
         Console.WriteLine("Gems: " + gems);
 
+       
+
+       
 
 
     }
+
+    static void DungeonSkeleton()
+    {
+        string[] skeletonStats = File.ReadAllLines(skeletonPath);
+
+        string[] skeletonFile = {skeletonPath};
+
+
+
+
+
+
+
+
+
+        //Show Stats (To Show press M)
+        foreach (string line in skeletonStats)
+        {
+            if (line.Contains("="))
+            {
+                string[] enemyText = line.Split('=');
+
+                string desc = enemyText[0].Trim();
+                string value = enemyText[1].Trim();
+
+                switch (desc)
+                {
+                    case "name":
+                        name = value;
+                        break;
+                    case "age":
+                        age = int.Parse(value);
+                        break;
+                    case "health":
+                        health = int.Parse(value);
+                        break;
+                    case "strength":
+                        strength = int.Parse(value);
+                        break;
+                    case "dexterity":
+                        dexterity = int.Parse(value);
+                        break;
+                    case "intelligence":
+                        intelligence = int.Parse(value);
+                        break;
+                    case "wisdom":
+                        wisdom = int.Parse(value);
+                        break;
+
+                }
+
+            }
+
+            
+
+           
+
+        }
+
+        Console.WriteLine("Name: " + name);
+        Console.WriteLine("Age: " + age);
+        Console.WriteLine("Health: " + health);
+        Console.WriteLine("Strength: " + strength);
+        Console.WriteLine("Dexterity: " + dexterity);
+        Console.WriteLine("Intelligence: " + intelligence);
+        Console.WriteLine("Wisdom: " + wisdom);
+        //
+
+    }
+
+
+    static void DungeonZombie()
+    {
+        string[] zombieStats = File.ReadAllLines(zombiePath);
+
+        string[] zombieFile = { zombiePath };
+
+
+
+
+
+
+
+
+
+        //Show Stats (To Show press N)
+        foreach (string line in zombieStats)
+        {
+            if (line.Contains("="))
+            {
+                string[] enemyText = line.Split('=');
+
+                string desc = enemyText[0].Trim();
+                string value = enemyText[1].Trim();
+
+                switch (desc)
+                {
+                    case "name":
+                        name = value;
+                        break;
+                    case "age":
+                        age = int.Parse(value);
+                        break;
+                    case "health":
+                        health = int.Parse(value);
+                        break;
+                    case "strength":
+                        strength = int.Parse(value);
+                        break;
+                    case "dexterity":
+                        dexterity = int.Parse(value);
+                        break;
+                    case "intelligence":
+                        intelligence = int.Parse(value);
+                        break;
+                    case "wisdom":
+                        wisdom = int.Parse(value);
+                        break;
+
+                }
+
+            }
+
+
+
+
+
+        }
+
+        Console.WriteLine("Name: " + name);
+        Console.WriteLine("Age: " + age);
+        Console.WriteLine("Health: " + health);
+        Console.WriteLine("Strength: " + strength);
+        Console.WriteLine("Dexterity: " + dexterity);
+        Console.WriteLine("Intelligence: " + intelligence);
+        Console.WriteLine("Wisdom: " + wisdom);
+        //
+
+    }
+
+
 }
 
 
