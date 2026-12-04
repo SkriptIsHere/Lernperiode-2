@@ -79,7 +79,7 @@ HA:
 
 
 ## 04.12
-- [ ] Feinde erstellen die selber feste stats haben aber nicht so wie die Monster sind die, die Spieler erstellt haben sondern schon in Programm
+- [x] Feinde erstellen die selber feste stats haben aber nicht so wie die Monster sind die, die Spieler erstellt haben sondern schon in Programm
 - [ ] Fight gegen Feinde machen, das man wirklich HP verliert und man selber schaden machen kann
 
 
