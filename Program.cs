@@ -632,7 +632,33 @@ class Monster_Inspector
         return health / 2 + strength * 2
             + dexterity + intelligence + wisdom / 2;
     }
-    
+
+
+    static void LoadingScreen()
+    {
+        Console.SetCursorPosition(70, 13);   // Position the title text
+        Console.WriteLine("Loading Run...");
+
+        Console.SetCursorPosition(50, 15);   // Position the progress bar
+        Console.BackgroundColor = ConsoleColor.White;
+        Console.ForegroundColor = ConsoleColor.White;
+
+        // A string of 'l' characters is written one-by-one to look like a filling bar
+        LoadingAnimation("lllllllllllllllllllllllllllllllllllllllllllllllllll");
+
+        Console.SetCursorPosition(0, 0);
+        Console.ResetColor();
+        Console.Clear();
+    }
+
+    static void LoadingAnimation(string loadingBar)
+    {
+        foreach (char buchstabe in loadingBar)
+        {
+            Console.Write(buchstabe);
+            Thread.Sleep(50); // and wait 50 ms before each character
+        }
+    }
 
 
     static void DungeonSelect()
@@ -696,12 +722,14 @@ class Monster_Inspector
         Console.WriteLine("START THE DUNGEON[2]");
         Console.ResetColor();
 
-        Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.SetCursorPosition(80, 8);
-        Console.WriteLine("Gold: " + gold);
-        Console.SetCursorPosition(90, 8);
-        Console.WriteLine("Gems: " + gems);
-        Console.ResetColor();
+        
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.SetCursorPosition(80, 8);
+            Console.WriteLine("Gold: " + gold);
+            Console.SetCursorPosition(90, 8);
+            Console.WriteLine("Gems: " + gems);
+            Console.ResetColor();
+        
 
         ConsoleKeyInfo Input = Console.ReadKey();
 
@@ -714,6 +742,12 @@ class Monster_Inspector
             DungeonStart();
         }
 
+        //Secret
+        else if (Input.Key == ConsoleKey.E)
+        {
+            gold = gold + 10;
+        }
+
 
 
     }
@@ -722,9 +756,8 @@ class Monster_Inspector
     static void DungeonStart()
     {
         Console.Clear();
-        Console.WriteLine("Run Started");
-        Console.WriteLine("...");
-        Console.WriteLine("...");
+        LoadingScreen();
+        
         
     }
 
@@ -743,7 +776,15 @@ class Monster_Inspector
         Console.SetCursorPosition(90, 0);
         Console.WriteLine("Gems: " + gems);
 
-       
+        int shopStock = 0;
+
+        if(shopStock < 1)
+        {
+            Console.SetCursorPosition(0, 4);
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Empty");
+            Console.ResetColor();
+        }
 
        
 
@@ -887,7 +928,7 @@ class Monster_Inspector
         Console.WriteLine("Wisdom: " + wisdom);
         //
 
-    }
+    }   
 
 
 }
