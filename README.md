@@ -81,7 +81,9 @@ HA:
 ## 04.12
 - [x] Feinde erstellen die selber feste stats haben aber nicht so wie die Monster sind die, die Spieler erstellt haben sondern schon in Programm
 - [x] Anfang des Runs das man auf Start drücken kann und dann neue Funktion wo dann der Run startet
-- [ ] Loadingscreen machen vor Run startet damit es besser aussieht
+
+HA:
+- [x] Loadingscreen machen vor Run startet damit es besser aussieht
 
 Heute habe ich für den Dungeon Mode zwei neue Enemys mit eigenen Stats erstellt und sie im Code eingefügt. Ich habe auch gemacht, dass man jetzt auf Start drücken kann und man in die neue Funktion kommt.
 
