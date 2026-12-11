@@ -99,8 +99,8 @@ HA:
 
 
 ## 18.12
-- [ ] Die Feinde können Items droppen
-- [ ] Passive stats für Items die den Spieler stärker machen können
+- [ ] Der Stat Dexterity erhöht die Chance eine gegnerische Attacke auszuweichen (neue Ausweich funktion)
+- [ ] Der Stat Dexterity erhöht die Chance von einem Kampf wegzurennen (anstatt direkt ins menu kann man den run weiter machen ohne gegen einen Feind zu kämpfen
 - [ ] Alle Funktionen eine Beschreibung geben, den Code schöner und lesbarer gestalten und Haupt Menu vom Programm schöner gestalten
 - [ ] Ende LP2
 
