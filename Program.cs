@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Windows.Forms;
 using System.Linq;
+using System.Diagnostics.CodeAnalysis;
 class Monster_Inspector
 {
 
@@ -68,7 +69,7 @@ class Monster_Inspector
             }
 
         }
-        else if (Input.Key == ConsoleKey.H)
+        else if (Input.Key == ConsoleKey.F)
         {
             Console.Clear();
             MonsterBattle();
@@ -656,7 +657,7 @@ class Monster_Inspector
         foreach (char buchstabe in loadingBar)
         {
             Console.Write(buchstabe);
-            Thread.Sleep(50); // and wait 50 ms before each character
+            Thread.Sleep(25); // and wait 50 ms before each character
         }
     }
 
@@ -664,7 +665,7 @@ class Monster_Inspector
     static void DungeonSelect()
     {
         Console.Clear();
-
+        Console.CursorVisible = false;
         string[] paths = GetMonsterList();
 
         Console.WriteLine("Choose your Character");
@@ -698,7 +699,7 @@ class Monster_Inspector
     static void DungeonMenu(string monsterPath, int stats)
     {
         Console.Clear();
-
+        Console.CursorVisible = false;
         int gold = 0;
         int exp = 0;
         int gems = 0;
@@ -739,7 +740,7 @@ class Monster_Inspector
         }
         else if(Input.Key == ConsoleKey.D2)
         {
-            DungeonStart();
+            DungeonStart(monsterPath);
         }
 
         //Secret
@@ -752,19 +753,217 @@ class Monster_Inspector
 
     }
 
+    // Mit Hilfe von KI gemacht
+    static void SpiralTransition()
+    {
+        Console.CursorVisible = false;
+        Console.Clear();
 
-    static void DungeonStart()
+        int width = Console.WindowWidth;
+        int height = Console.WindowHeight;
+
+        string[] frames =
+        {
+        "╱", "─", "╲", "│",
+        "╱", "─", "╲", "│",
+        "✦", "✧", "✦", "✧"
+    };
+
+        for (int i = 0; i < 12; i++)
+        {
+            Console.Clear();
+
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    int distance = Math.Abs(x - width / 2)
+                                 + Math.Abs(y - height / 2);
+
+                    if ((distance + i * 2) % 8 == 0)
+                    {
+                        Console.SetCursorPosition(x, y);
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.Write(frames[(x + y + i) % frames.Length]);
+                    }
+                }
+            }
+
+            Thread.Sleep(80);
+        }
+
+        Console.ResetColor();
+        Console.Clear();
+        Console.CursorVisible = true;
+    }
+    //
+    static void EnemyBattle(string monsterPath, string enemyPath)
+    {
+        Console.CursorVisible = false;
+        int playerHealth = 0;
+        int playerStrength = 0;
+        int playerDexterity = 0;
+
+        string[] playerStats = File.ReadAllLines(monsterPath);
+
+        foreach (string line in playerStats)
+        {
+            if (!line.Contains("="))
+                continue;
+
+            string[] parts = line.Split('=');
+            string desc = parts[0].Trim();
+            string value = parts[1].Trim();
+
+            switch (desc)
+            {
+                case "health":
+                    playerHealth = int.Parse(value);
+                    break;
+
+                case "strength":
+                    playerStrength = int.Parse(value);
+                    break;
+
+                case "dexterity":
+                    playerDexterity = int.Parse(value);
+                    break;
+            }
+        }
+
+        int enemyHealth = 0;
+        int enemyStrength = 0;
+        int enemyDexterity = 0;
+
+        string[] enemyStats = File.ReadAllLines(enemyPath);
+
+        foreach (string line in enemyStats)
+        {
+            if (!line.Contains("="))
+                continue;
+
+            string[] parts = line.Split('=');
+            string desc = parts[0].Trim();
+            string value = parts[1].Trim();
+
+            switch (desc)
+            {
+                case "health":
+                    enemyHealth = int.Parse(value);
+                    break;
+
+                case "strength":
+                    enemyStrength = int.Parse(value);
+                    break;
+
+                case "dexterity":
+                    enemyDexterity = int.Parse(value);
+                    break;
+            }
+        }
+
+        Console.Write("You encountered a ");
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write("FIGHT");
+        Console.ResetColor();
+
+        while (enemyHealth > 0 && playerHealth > 0)
+        {
+            Console.WriteLine("\n\n[1] Attack");
+            Console.WriteLine("[2] Run");
+
+            ConsoleKey choice = Console.ReadKey(true).Key;
+
+            if (choice == ConsoleKey.D1)
+            {
+                enemyHealth -= playerStrength;
+
+                Console.WriteLine("You attacked the enemy!");
+                Console.WriteLine($"Enemy Health: {enemyHealth}");
+
+                Thread.Sleep(1000);
+
+                if (enemyHealth <= 0)
+                {
+                    Console.WriteLine("\nYou won!");
+                    break;
+                }
+               
+
+                playerHealth -= enemyStrength;
+
+                Console.WriteLine("The enemy attacks!");
+                Console.WriteLine($"Your Health: {playerHealth}");
+
+                if (playerHealth <= 0)
+                {
+                    Console.WriteLine("\nYou lost!");
+                    Console.ReadKey();
+                    Main();
+                    return;
+                }
+            }
+            else if (choice == ConsoleKey.D2)
+            {
+                Console.WriteLine("You ran away!");
+                Console.ReadKey();
+                Main();
+                return;
+            }
+        }
+    }
+
+    static void DungeonStart(string monsterPath)
+    
     {
         Console.Clear();
         LoadingScreen();
-        
-        
+        Console.CursorVisible = false;
+
+        LoadingAnimation("You wake up in the middle of a cave. You look around and spot ");
+        Console.ForegroundColor= ConsoleColor.Red;
+        LoadingAnimation("TWO PATHWAYS");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.White;
+        LoadingAnimation(", the right one looks like an endless blackhole and on the left path you hear birds singing. ");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Green;
+        LoadingAnimation("What are you going to choose? (l/r)");
+        Console.ResetColor();
+
+
+        ConsoleKeyInfo Input = Console.ReadKey();
+
+        if (Input.Key == ConsoleKey.L)
+        {
+            
+
+        }
+        else if( Input.Key == ConsoleKey.R)
+        {
+            Console.Clear();
+            LoadingAnimation("A Wild Zombie appeared! ");
+            
+            LoadingAnimation("Be ready to ");
+           
+            Console.ForegroundColor = ConsoleColor.Red;
+            LoadingAnimation("FIGHT");
+            Console.ResetColor();
+
+            Thread.Sleep(1000);
+            Console.Clear();
+            SpiralTransition();
+            EnemyBattle(monsterPath, zombiePath);
+
+
+
+        }
     }
 
     static void DungeonShop(int gold, int gems)
     {
 
-        
+        Console.CursorVisible = false;
         Console.Clear();
         Console.ForegroundColor= ConsoleColor.Green;
         Console.WriteLine("--SHOP--");
