@@ -88,10 +88,18 @@ HA:
 Heute habe ich für den Dungeon Mode zwei neue Enemys mit eigenen Stats erstellt und sie im Code eingefügt. Ich habe auch gemacht, dass man jetzt auf Start drücken kann und man in die neue Funktion kommt.
 
 
-## 10.12
+## 11.12
 - [ ] Das man ein run startet und dann Feinde auftauchen
 - [ ] Fight gegen Feinde machen, das man wirklich HP verliert und man selber schaden machen kann
-- [ ] Die möglichkeit in neue räume zu gehen und die Feinde werden immer stärker
-- [ ] Die Feinde können Loot fallenlassen, die dazu da sind um ein Stat zu verbessern oder passive abilites zu haben (auch die einführung von Items die man im Shop kaufen kann)
 
+HA:
+
+- [ ] Die möglichkeit in neue räume zu gehen und die Feinde werden immer stärker
+- [ ] Die Feinde können Loot fallenlassen.
+
+
+## 18.12
+- [ ] Passive stats für Items die den Spieler stärker machen können
+- [ ] 
+- [ ] Ende LP2
 
