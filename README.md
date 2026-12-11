@@ -89,17 +89,18 @@ Heute habe ich für den Dungeon Mode zwei neue Enemys mit eigenen Stats erstellt
 
 
 ## 11.12
-- [ ] Das man ein run startet und dann Feinde auftauchen
-- [ ] Fight gegen Feinde machen, das man wirklich HP verliert und man selber schaden machen kann
+- [x] Das man ein run startet und dann Zombie auftaucht
+- [x] Fight gegen Feinde machen, das man wirklich HP verliert und man selber schaden machen kann
 
 HA:
 
-- [ ] Die möglichkeit in neue räume zu gehen und die Feinde werden immer stärker
-- [ ] Die Feinde können Loot fallenlassen.
+- [ ] Nach dem Kampf soll es weiter gehen, also weitere Räume.
+- [ ] Es können auch andere auftauchen wie Skeleton und ich muss mehr Feinde machen
 
 
 ## 18.12
+- [ ] Die Feinde können Items droppen
 - [ ] Passive stats für Items die den Spieler stärker machen können
-- [ ] 
+- [ ] Alle Funktionen eine Beschreibung geben, den Code schöner und lesbarer gestalten und Haupt Menu vom Programm schöner gestalten
 - [ ] Ende LP2
 
