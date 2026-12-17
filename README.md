@@ -94,8 +94,8 @@ Heute habe ich für den Dungeon Mode zwei neue Enemys mit eigenen Stats erstellt
 
 HA:
 
-- [ ] Nach dem Kampf soll es weiter gehen, also weitere Räume.
-- [ ] Es können auch andere auftauchen wie Skeleton und ich muss mehr Feinde machen
+- [x] Nach dem Kampf soll es weiter gehen, also weitere Räume.
+- [x] Es können auch andere auftauchen wie Skeleton und ich muss mehr Feinde machen
 
 
 ## 18.12
