@@ -328,6 +328,10 @@ class Monster_Inspector
     static string monsterListPath = "..\\..\\..\\MonsterList.txt";
     static string skeletonPath = "..\\..\\..\\Skeleton-Stats.txt";
     static string zombiePath = "..\\..\\..\\Zombie-Stats.txt";
+    static string golemPath = "..\\..\\..\\Golem-Stats.txt";
+    static string thiefPath = "..\\..\\..\\Thief-Stats.txt";
+
+
 
     static void AddToMonsterList(string filePath)
     {
@@ -700,10 +704,8 @@ class Monster_Inspector
     {
         Console.Clear();
         Console.CursorVisible = false;
-        int gold = 0;
-        int exp = 0;
+        int gold = 0;  
         int gems = 0;
-        int lvl = 0;
 
 
 
@@ -753,7 +755,7 @@ class Monster_Inspector
 
     }
 
-    // Mit Hilfe von KI gemacht
+    
     static void SpiralTransition()
     {
         Console.CursorVisible = false;
@@ -796,14 +798,15 @@ class Monster_Inspector
         Console.Clear();
         Console.CursorVisible = true;
     }
-    //
-    static void EnemyBattle(string monsterPath, string enemyPath)
+   
+    static bool EnemyBattle(string monsterPath, string enemyPath)
     {
         Console.CursorVisible = false;
         int playerHealth = 0;
         int playerStrength = 0;
         int playerDexterity = 0;
 
+        
         string[] playerStats = File.ReadAllLines(monsterPath);
 
         foreach (string line in playerStats)
@@ -835,6 +838,7 @@ class Monster_Inspector
         int enemyStrength = 0;
         int enemyDexterity = 0;
 
+        string enemyName = Path.GetFileNameWithoutExtension(enemyPath);
         string[] enemyStats = File.ReadAllLines(enemyPath);
 
         foreach (string line in enemyStats)
@@ -859,9 +863,13 @@ class Monster_Inspector
                 case "dexterity":
                     enemyDexterity = int.Parse(value);
                     break;
+                case "name":
+                    enemyName = value;
+                    break;
             }
         }
 
+        Console.WriteLine($"Your monster fights against: {enemyName}");
         Console.Write("You encountered a ");
         Console.ForegroundColor = ConsoleColor.Red;
         Console.Write("FIGHT");
@@ -878,39 +886,48 @@ class Monster_Inspector
             {
                 enemyHealth -= playerStrength;
 
-                Console.WriteLine("You attacked the enemy!");
-                Console.WriteLine($"Enemy Health: {enemyHealth}");
+                Console.WriteLine($"You attacked {enemyName}!");
+                Console.WriteLine($"{enemyName}'s Health: {enemyHealth}");
 
                 Thread.Sleep(1000);
 
                 if (enemyHealth <= 0)
                 {
                     Console.WriteLine("\nYou won!");
-                    break;
+                    Console.WriteLine("Press any key to continue");
+                    Console.ReadKey();
+                    return true;
                 }
                
 
                 playerHealth -= enemyStrength;
 
-                Console.WriteLine("The enemy attacks!");
+                Console.WriteLine($"{enemyName} attacks!");
                 Console.WriteLine($"Your Health: {playerHealth}");
 
                 if (playerHealth <= 0)
                 {
                     Console.WriteLine("\nYou lost!");
                     Console.ReadKey();
+                    Console.Clear();
                     Main();
-                    return;
+                    return false;
+                    
                 }
             }
             else if (choice == ConsoleKey.D2)
             {
                 Console.WriteLine("You ran away!");
                 Console.ReadKey();
+                Console.Clear();
                 Main();
-                return;
+
+                return false;
+                
             }
+            
         }
+        return false;
     }
 
     static void DungeonStart(string monsterPath)
@@ -924,7 +941,6 @@ class Monster_Inspector
         Console.ForegroundColor= ConsoleColor.Red;
         LoadingAnimation("TWO PATHWAYS");
         Console.ResetColor();
-        Console.ForegroundColor = ConsoleColor.White;
         LoadingAnimation(", the right one looks like an endless blackhole and on the left path you hear birds singing. ");
         Console.ResetColor();
         Console.ForegroundColor = ConsoleColor.Green;
@@ -936,7 +952,51 @@ class Monster_Inspector
 
         if (Input.Key == ConsoleKey.L)
         {
-            
+            Console.Clear();
+
+            LoadingAnimation("You follow the birdsong through the left path. ");
+            LoadingAnimation("The cave opens into an ancient forest. ");
+            LoadingAnimation("Suddenly, the ground begins to shake...");
+
+            Thread.Sleep(1000);
+            Console.Clear();
+
+            Console.WriteLine("A Golem rises from the forest floor!");
+            Console.WriteLine("Press any key to fight...");
+            Console.ReadKey();
+
+            SpiralTransition();
+
+            bool golemWon = EnemyBattle(monsterPath, golemPath);
+
+            if (golemWon)
+            {
+                Console.Clear();
+
+                LoadingAnimation("The Golem falls apart, revealing a hidden path. ");
+                LoadingAnimation("You follow it and hear someone laughing in the shadows...");
+
+                Thread.Sleep(1000);
+                Console.Clear();
+
+                Console.WriteLine("A Thief jumps out and blocks your way!");
+                Console.WriteLine("Press any key to fight...");
+                Console.ReadKey();
+
+                SpiralTransition();
+
+                bool thiefWon = EnemyBattle(monsterPath, thiefPath);
+
+                if (thiefWon)
+                {
+                    Console.Clear();
+
+                    Console.WriteLine("You cleared the Dungeon");
+                    Console.WriteLine("Press any key to return to the main menu...");
+                    Console.ReadKey();
+                    Main();
+                }
+            }
 
         }
         else if( Input.Key == ConsoleKey.R)
@@ -953,7 +1013,30 @@ class Monster_Inspector
             Thread.Sleep(1000);
             Console.Clear();
             SpiralTransition();
-            EnemyBattle(monsterPath, zombiePath);
+
+            bool won = EnemyBattle(monsterPath, zombiePath);
+
+            if (won)
+            {
+                Console.Clear();
+                Console.WriteLine("A Skeleton appears!");
+                Console.WriteLine("Press any key to fight...");
+                Console.ReadKey();
+
+                bool skeletonWon = EnemyBattle(monsterPath, skeletonPath);
+
+                if (skeletonWon)
+                {
+                    Console.Clear();
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine("You cleared the dungeon!");
+                    Console.ResetColor();
+
+                    Console.WriteLine("Press any key to return to the main menu...");
+                    Console.ReadKey();
+                    Main();
+                }
+            }
 
 
 
@@ -1127,8 +1210,144 @@ class Monster_Inspector
         Console.WriteLine("Wisdom: " + wisdom);
         //
 
-    }   
+    }
 
+    static void DungeonGolem()
+    {
+        string[] golemStats = File.ReadAllLines(golemPath);
+
+        string[] golemFile = { golemPath };
+
+
+
+
+
+
+
+
+
+        //Show Stats (To Show press N)
+        foreach (string line in golemStats)
+        {
+            if (line.Contains("="))
+            {
+                string[] enemyText = line.Split('=');
+
+                string desc = enemyText[0].Trim();
+                string value = enemyText[1].Trim();
+
+                switch (desc)
+                {
+                    case "name":
+                        name = value;
+                        break;
+                    case "age":
+                        age = int.Parse(value);
+                        break;
+                    case "health":
+                        health = int.Parse(value);
+                        break;
+                    case "strength":
+                        strength = int.Parse(value);
+                        break;
+                    case "dexterity":
+                        dexterity = int.Parse(value);
+                        break;
+                    case "intelligence":
+                        intelligence = int.Parse(value);
+                        break;
+                    case "wisdom":
+                        wisdom = int.Parse(value);
+                        break;
+
+                }
+
+            }
+
+
+
+
+
+        }
+
+        Console.WriteLine("Name: " + name);
+        Console.WriteLine("Age: " + age);
+        Console.WriteLine("Health: " + health);
+        Console.WriteLine("Strength: " + strength);
+        Console.WriteLine("Dexterity: " + dexterity);
+        Console.WriteLine("Intelligence: " + intelligence);
+        Console.WriteLine("Wisdom: " + wisdom);
+        //
+
+    }
+    static void DungeonThief()
+    {
+        string[] thiefStats = File.ReadAllLines(thiefPath);
+
+        string[] thiefFile = { thiefPath };
+
+
+
+
+
+
+
+
+
+        //Show Stats (To Show press N)
+        foreach (string line in thiefStats)
+        {
+            if (line.Contains("="))
+            {
+                string[] enemyText = line.Split('=');
+
+                string desc = enemyText[0].Trim();
+                string value = enemyText[1].Trim();
+
+                switch (desc)
+                {
+                    case "name":
+                        name = value;
+                        break;
+                    case "age":
+                        age = int.Parse(value);
+                        break;
+                    case "health":
+                        health = int.Parse(value);
+                        break;
+                    case "strength":
+                        strength = int.Parse(value);
+                        break;
+                    case "dexterity":
+                        dexterity = int.Parse(value);
+                        break;
+                    case "intelligence":
+                        intelligence = int.Parse(value);
+                        break;
+                    case "wisdom":
+                        wisdom = int.Parse(value);
+                        break;
+
+                }
+
+            }
+
+
+
+
+
+        }
+
+        Console.WriteLine("Name: " + name);
+        Console.WriteLine("Age: " + age);
+        Console.WriteLine("Health: " + health);
+        Console.WriteLine("Strength: " + strength);
+        Console.WriteLine("Dexterity: " + dexterity);
+        Console.WriteLine("Intelligence: " + intelligence);
+        Console.WriteLine("Wisdom: " + wisdom);
+        //
+
+    }
 
 }
 
