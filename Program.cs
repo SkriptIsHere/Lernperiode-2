@@ -19,83 +19,106 @@ class Monster_Inspector
     [STAThread] // Damit Windows Forms funktioniert
 
 
+    //Main Menu
     static void Main()
-    {
 
-        Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine("Welcome to Monster-Inspector");
-        Console.ResetColor();
-        Console.WriteLine();
-        Console.WriteLine("Choose a Monster to Inspect");
-        Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine();
-        Console.WriteLine("Press 1 to choose Creeper");
-        Console.WriteLine("Press 2 to choose Bobby");
-        Console.WriteLine("Press 3 to choose Create Monster");
-        Console.WriteLine("Press Space to import your own Monster");
-        Console.WriteLine("Press L to view your creations");
-        Console.WriteLine("Press F to Fight with your Monsters");
-        Console.WriteLine("Press T to enter The Dungeon");
 
-        Console.ResetColor();
+    { 
+            Console.Clear();
+            Console.CursorVisible = false;
 
-        ConsoleKeyInfo Input = Console.ReadKey();
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("========================================");
+            Console.WriteLine("           MONSTER INSPECTOR");
+            Console.WriteLine("========================================");
 
-        if (Input.Key == ConsoleKey.D1)
-        {
-            LoadMonster("..\\..\\..\\Creeper-Stats.txt");
-        }
-        else if (Input.Key == ConsoleKey.D2)
-        {
-            LoadMonster("..\\..\\..\\Bobby-Stats.txt");
-        }
-        else if (Input.Key == ConsoleKey.D3)
-        {
-            CreateMonster();
-        }
-        else if (Input.Key == ConsoleKey.L)
-        {
-            MonsterList();
-        }
-        else if (Input.Key == ConsoleKey.Spacebar)
-        {
-            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            Console.ResetColor();
+
+            Console.WriteLine();
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("              MAIN MENU");
+            Console.ResetColor();
+
+            Console.WriteLine();
+
+            Console.WriteLine("[1] Inspect Creeper");
+            Console.WriteLine("[2] Inspect Bobby");
+            Console.WriteLine("[3] Create Monster");
+
+            Console.WriteLine();
+
+            Console.WriteLine("[SPACE] Import Monster");
+            Console.WriteLine("[L] View Monster Collection");
+            Console.WriteLine("[F] Monster Battle");
+            Console.WriteLine("[T] Enter Dungeon");
+
+            Console.WriteLine();
+            Console.WriteLine("========================================");
+            Console.WriteLine("Choose an option...");
+
+            ConsoleKeyInfo input = Console.ReadKey(true);
+
+            Console.CursorVisible = true;
+
+            switch (input.Key)
             {
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    string selectedFilePath = openFileDialog.FileName;
-                    LoadMonster(selectedFilePath);
-                }
+                case ConsoleKey.D1:
+                    LoadMonster("..\\..\\..\\Creeper-Stats.txt");
+                    break;
+
+                case ConsoleKey.D2:
+                    LoadMonster("..\\..\\..\\Bobby-Stats.txt");
+                    break;
+
+                case ConsoleKey.D3:
+                    CreateMonster();
+                    break;
+
+                case ConsoleKey.Spacebar:
+                    using (OpenFileDialog dialog = new OpenFileDialog())
+                    {
+                        if (dialog.ShowDialog() == DialogResult.OK)
+                            LoadMonster(dialog.FileName);
+                    }
+                    break;
+
+                case ConsoleKey.L:
+                    MonsterList();
+                    break;
+
+                case ConsoleKey.F:
+                    Console.Clear();
+                    MonsterBattle();
+                    break;
+
+                case ConsoleKey.T:
+                    Console.Clear();
+                    DungeonSelect();
+                    break;
+
+                case ConsoleKey.M:
+                    Console.Clear();
+                    DungeonSkeleton();
+                    break;
+
+                case ConsoleKey.N:
+                    Console.Clear();
+                    DungeonZombie();
+                    break;
+
+                default:
+                    Console.WriteLine("Invalid input!");
+                    Console.ReadKey();
+                    Main();
+                    break;
+            
             }
-
-        }
-        else if (Input.Key == ConsoleKey.F)
-        {
-            Console.Clear();
-            MonsterBattle();
-        }
-        else if (Input.Key == ConsoleKey.T)
-        {
-            Console.Clear();
-            DungeonSelect();
-        }
-        else if (Input.Key == ConsoleKey.M)
-        {
-            Console.Clear();
-            DungeonSkeleton();
-        }
-        else if (Input.Key == ConsoleKey.N)
-        {
-            Console.Clear();
-            DungeonZombie();
-        }
-
-        Console.ReadKey();
-
 
 
     }
 
+
+    //Allows to create own monsters and save them as an .txt file
     static void CreateMonster()
     {
         Console.Clear();
@@ -165,6 +188,8 @@ class Monster_Inspector
 
     }
 
+
+    //Allows to import existing .txt monster files and use them in this program
     static void LoadMonster(string filePath)
     {
         try
@@ -333,6 +358,7 @@ class Monster_Inspector
 
 
 
+
     static void AddToMonsterList(string filePath)
     {
 
@@ -349,6 +375,8 @@ class Monster_Inspector
 
     }
 
+
+    //Shows the monsters the user created
     static void MonsterList()
     {
         Console.Clear();
@@ -422,6 +450,8 @@ class Monster_Inspector
 
     }
 
+
+    //Takes the Monsterlist txt file
     static string[] GetMonsterList()
     {
         if (!File.Exists(monsterListPath))
@@ -437,6 +467,7 @@ class Monster_Inspector
 
         return existingPaths;
     }
+
 
     static string ReadString(string prompt)
     {
@@ -463,13 +494,9 @@ class Monster_Inspector
 
         }
     }
-    //
+    
 
-
-
-
-
-    // MonsterBattle
+    // Battle your created monster with eachother
     static void MonsterBattle()
     {
         string[] paths = GetMonsterList();
@@ -589,7 +616,7 @@ class Monster_Inspector
     }
 
 
-    // Get PowerLevel
+    // Calculates the Powerlevel of a monster
     static int GetPowerLevel(string filePath)
     {
         string[] lines = File.ReadAllLines(filePath);
@@ -639,6 +666,7 @@ class Monster_Inspector
     }
 
 
+    // The loading screen in the beginning of the dungeon
     static void LoadingScreen()
     {
         Console.SetCursorPosition(70, 13);   // Position the title text
@@ -666,6 +694,7 @@ class Monster_Inspector
     }
 
 
+    // Before you can play the dungeon you have to select the monster you want to play with
     static void DungeonSelect()
     {
         Console.Clear();
@@ -700,6 +729,8 @@ class Monster_Inspector
 
     }
 
+
+    // The Dungeonmenu
     static void DungeonMenu(string monsterPath, int stats)
     {
         Console.Clear();
@@ -719,8 +750,7 @@ class Monster_Inspector
         Console.WriteLine("Power Level: " + stats);
 
         Console.ForegroundColor = ConsoleColor.Green;
-        Console.SetCursorPosition(0, 8);
-        Console.WriteLine("SHOP[1]");
+      
         Console.SetCursorPosition(0, 25);
         Console.WriteLine("START THE DUNGEON[2]");
         Console.ResetColor();
@@ -736,26 +766,17 @@ class Monster_Inspector
 
         ConsoleKeyInfo Input = Console.ReadKey();
 
-        if (Input.Key == ConsoleKey.D1)
-        {
-            DungeonShop(gold, gems);
-        }
-        else if(Input.Key == ConsoleKey.D2)
+       
+        if(Input.Key == ConsoleKey.D2)
         {
             DungeonStart(monsterPath);
-        }
-
-        //Secret
-        else if (Input.Key == ConsoleKey.E)
-        {
-            gold = gold + 10;
         }
 
 
 
     }
 
-    
+    // Fight transition
     static void SpiralTransition()
     {
         Console.CursorVisible = false;
@@ -799,6 +820,8 @@ class Monster_Inspector
         Console.CursorVisible = true;
     }
    
+
+    // The fight mechanic when you encounter an enemy
     static bool EnemyBattle(string monsterPath, string enemyPath)
     {
         Console.CursorVisible = false;
@@ -898,12 +921,27 @@ class Monster_Inspector
                     Console.ReadKey();
                     return true;
                 }
-               
 
-                playerHealth -= enemyStrength;
+
+                // Check if the player dodges the enemy attack
+                int dodgeChance = Math.Min(playerDexterity, 75);
+                int dodgeRoll = Random.Shared.Next(1, 101);
 
                 Console.WriteLine($"{enemyName} attacks!");
-                Console.WriteLine($"Your Health: {playerHealth}");
+
+                if (dodgeRoll <= dodgeChance)
+                {
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine("You dodged the attack!");
+                    Console.ResetColor();
+                }
+                else
+                {
+                    playerHealth -= enemyStrength;
+
+                    Console.WriteLine($"You got hit!");
+                    Console.WriteLine($"Your Health: {playerHealth}");
+                }
 
                 if (playerHealth <= 0)
                 {
@@ -917,19 +955,51 @@ class Monster_Inspector
             }
             else if (choice == ConsoleKey.D2)
             {
-                Console.WriteLine("You ran away!");
-                Console.ReadKey();
-                Console.Clear();
-                Main();
+                int escapeChance = Math.Min(playerDexterity, 75);
+                int escapeRoll = Random.Shared.Next(1, 101);
 
-                return false;
-                
+                if (escapeRoll <= escapeChance)
+                {
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine("You successfully escaped!");
+                    Console.ResetColor();
+
+                    Console.WriteLine("Continuing your dungeon run...");
+                    Console.ReadKey();
+
+                    return true;
+                }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Escape failed!");
+                    Console.ResetColor();
+
+                    Console.WriteLine($"{enemyName} attacks!");
+
+                    // The enemy gets a free attack
+                    playerHealth -= enemyStrength;
+
+                    Console.WriteLine($"Your Health: {playerHealth}");
+
+                    if (playerHealth <= 0)
+                    {
+                        Console.WriteLine("You lost!");
+                        Console.ReadKey();
+                        Console.Clear();
+                        Main();
+
+                        return false;
+                    }
+                }
             }
-            
+
         }
         return false;
     }
 
+
+    // The main dungeon run with all the texts
     static void DungeonStart(string monsterPath)
     
     {
@@ -1043,47 +1113,13 @@ class Monster_Inspector
         }
     }
 
-    static void DungeonShop(int gold, int gems)
-    {
-
-        Console.CursorVisible = false;
-        Console.Clear();
-        Console.ForegroundColor= ConsoleColor.Green;
-        Console.WriteLine("--SHOP--");
-        Console.ResetColor();
-
-        Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.SetCursorPosition(80, 0);
-        Console.WriteLine("Gold: " + gold);
-        Console.SetCursorPosition(90, 0);
-        Console.WriteLine("Gems: " + gems);
-
-        int shopStock = 0;
-
-        if(shopStock < 1)
-        {
-            Console.SetCursorPosition(0, 4);
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Empty");
-            Console.ResetColor();
-        }
-
-       
-
-
-    }
-
+  
+    // Dungeon enemy
     static void DungeonSkeleton()
     {
         string[] skeletonStats = File.ReadAllLines(skeletonPath);
 
         string[] skeletonFile = {skeletonPath};
-
-
-
-
-
-
 
 
 
@@ -1142,7 +1178,7 @@ class Monster_Inspector
 
     }
 
-
+    // Dungeon enemy
     static void DungeonZombie()
     {
         string[] zombieStats = File.ReadAllLines(zombiePath);
@@ -1212,6 +1248,8 @@ class Monster_Inspector
 
     }
 
+
+    // Dungeon enemy
     static void DungeonGolem()
     {
         string[] golemStats = File.ReadAllLines(golemPath);
@@ -1280,6 +1318,8 @@ class Monster_Inspector
         //
 
     }
+
+    // Dungeon enemy
     static void DungeonThief()
     {
         string[] thiefStats = File.ReadAllLines(thiefPath);
