@@ -13,9 +13,11 @@ Monster Inspector ist ein Spiel, in dem man eigene Monster erschaffen, sammeln, 
 
 
 ## Reflexion
-Mein Projekt heisst Quiz Masters und es geht um ein Quiz. Seit dem Anfang hatte ich die Vision ein Quiz spiel mit Punktesystem der unendlich geht. Meine Inspiration ist Flappy Bird aber nur das Unendlichkeits- und Punktesystem also was ich damit meine ist, dass ich das ähnliche gefühl wie bei Flappy Bird machen wollte wo man sich mit seinen Freunden misst oder seinen eigenen Highscore brechen will.
+In dieser Lernperiode wollte ich zuerst einen Server Manager machen, der ein Server simuliert und wollte daraus lernen wie man mit txt Dateien umgeht. Doch im gespräch mit Herr Colic habe ich beschlossen ein neues Projekt anzufangen, denn im Server manager sah ich nicht so viele möglichkeiten neues zulernen und das Projekt gefiel mir auch nicht so sehr. Als zweites Programm habe ich einen Monstererstellungs Programm programmiert in den man eigene Monster mit eigenen Eigenschaften erstellen kann, direkt im Programm oder auch als txt Datei. Ich habe einfaches Muster erstellt, dass man befolgen muss falls man ein Monster in der txt Datei machen will (Eigenschaft=Wert). Das importieren von externen dieser txt Datei ist auch möglich solange das Muster richtig ist und gültige Werte enthält. Anschliessend habe ich auch ein Dungeon Gamemode gemacht, in dem man mit seinen erstellten Monster einen Dungeon spielen kann und das mit dem Stats die man selber gegeben hat.
 
-Mein wichtigstes Erfolg war die Entdeckung von Funktionen oder besser gesagt von (static void) dies hat mir viel mehr Möglichkeiten geben neue Funktionen in mein Quiz spiel einzubauen wie z.B Ein Titel-screen, ein Loading-screen usw. Es hat auch alles viel strukturirter für mich gemacht das nicht alles in einer Methode ist. Ein andere wichtiger Meilenstein war auch die Entdeckung von (Console.SetCursorPosition) was die ansicht ermöglicht hat und auch die Möglichkeit Texte zu farbieren. Honorable Mentions: Ein wichtiger Schritt um coole Funktionen zum funktionieren zu bringen war die ReadKey Funktion sowie die DateTime Funktion die sehr nützlich ist wenn man mit Zeit arbeiten will.
+Mein wichtigstes Erfolg war Daten aus einer Text Datei, in mein Projekt einzufügen. Das hat für mich so viele neue Welten geöffnet und ist zudem auch viel strukturierter. Mir gefiel auch, dass man die Daten in einer Text Datei die eigentlich nur Text sind, in richtige Daten umzuwandeln und etwas daraus zu machen. Ich bin insgesamt zufrieden mit meinem Projekt und konnte vieles dazu lernen.
+
+
 
 
 ## Grobplanung
