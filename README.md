@@ -6,8 +6,9 @@ Monster Inspector ist ein Spiel, in dem man eigene Monster erschaffen, sammeln, 
 
 
 
-<img width="400" height="205" alt="code1" src="https://github.com/user-attachments/assets/3a1825d6-4e79-4727-af36-369fec230b3d" />
-<img width="400" height="203" alt="Code2" src="https://github.com/user-attachments/assets/d95ce683-c10a-4ab0-8a8f-f0ae7dbd2549" />
+<img width="736" height="366" alt="MOnster katalog 2" src="https://github.com/user-attachments/assets/6682feea-0c09-4ecb-9792-3022b03e383b" />
+<img width="712" height="378" alt="MOnster katalog 1" src="https://github.com/user-attachments/assets/509a100a-8f0c-4cb1-8240-c50ae6cd5bcf" />
+
 
 
 
