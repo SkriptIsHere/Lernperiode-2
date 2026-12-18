@@ -1,5 +1,22 @@
 # Lernperiode-2
 
+## fertiges Projekt - MONSTER KATALOG
+
+Monster Inspector ist ein Spiel, in dem man eigene Monster erschaffen, sammeln, gegeneinander kämpfen lassen und mit ihnen in einem Dungeon spielen kann.
+
+
+
+<img width="400" height="205" alt="code1" src="https://github.com/user-attachments/assets/3a1825d6-4e79-4727-af36-369fec230b3d" />
+<img width="400" height="203" alt="Code2" src="https://github.com/user-attachments/assets/d95ce683-c10a-4ab0-8a8f-f0ae7dbd2549" />
+
+
+
+## Reflexion
+Mein Projekt heisst Quiz Masters und es geht um ein Quiz. Seit dem Anfang hatte ich die Vision ein Quiz spiel mit Punktesystem der unendlich geht. Meine Inspiration ist Flappy Bird aber nur das Unendlichkeits- und Punktesystem also was ich damit meine ist, dass ich das ähnliche gefühl wie bei Flappy Bird machen wollte wo man sich mit seinen Freunden misst oder seinen eigenen Highscore brechen will.
+
+Mein wichtigstes Erfolg war die Entdeckung von Funktionen oder besser gesagt von (static void) dies hat mir viel mehr Möglichkeiten geben neue Funktionen in mein Quiz spiel einzubauen wie z.B Ein Titel-screen, ein Loading-screen usw. Es hat auch alles viel strukturirter für mich gemacht das nicht alles in einer Methode ist. Ein andere wichtiger Meilenstein war auch die Entdeckung von (Console.SetCursorPosition) was die ansicht ermöglicht hat und auch die Möglichkeit Texte zu farbieren. Honorable Mentions: Ein wichtiger Schritt um coole Funktionen zum funktionieren zu bringen war die ReadKey Funktion sowie die DateTime Funktion die sehr nützlich ist wenn man mit Zeit arbeiten will.
+
+
 ## Grobplanung
 
 Einen Server Manager in z.B einem Spiel. In diesem Programm kann man einen Spielserver *simulieren und Informationen wie, wie viele spieler drauf sind, den status und statistiken von den Spielern. Ich will mit Textdateien die Informationen wie Server einstellung und Logs speichern und das Textdateien auch eingelesen werden können. 
