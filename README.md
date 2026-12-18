@@ -119,8 +119,11 @@ HA:
 
 
 ## 18.12
-- [ ] Der Stat Dexterity erhöht die Chance eine gegnerische Attacke auszuweichen (neue Ausweich funktion)
-- [ ] Der Stat Dexterity erhöht die Chance von einem Kampf wegzurennen (anstatt direkt ins menu kann man den run weiter machen ohne gegen einen Feind zu kämpfen
-- [ ] Alle Funktionen eine Beschreibung geben, den Code schöner und lesbarer gestalten und Haupt Menu vom Programm schöner gestalten
-- [ ] Ende LP2
+- [x] Der Stat Dexterity erhöht die Chance eine gegnerische Attacke auszuweichen (neue Ausweich funktion)
+- [x] Der Stat Dexterity erhöht die Chance von einem Kampf wegzurennen (anstatt direkt ins menu kann man den run weiter machen ohne gegen einen Feind zu kämpfen
+- [x] Alle Funktionen eine Beschreibung geben, den Code schöner und lesbarer gestalten und Haupt Menu vom Programm schöner gestalten
+- [x] Ende LP2
+
+
+Heute habe ich die letzten Funktionen eingefügt, dann paar Änderungen beim Code und dem Design gemacht und anschliessend denn Abschluss von Lernperiode 2 geschrieben.
 
